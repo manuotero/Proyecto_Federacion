@@ -1,0 +1,17 @@
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\bin\Debug\net11.0\local_console.exe
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\bin\Debug\net11.0\local_console.deps.json
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\bin\Debug\net11.0\local_console.runtimeconfig.json
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\bin\Debug\net11.0\local_console.runtimeconfig.dev.json
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\bin\Debug\net11.0\local_console.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\bin\Debug\net11.0\local_console.pdb
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.AssemblyInfoInputs.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.AssemblyInfo.cs
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.csproj.CoreCompileInputs.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.sourcelink.json
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\refint\local_console.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.pdb
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_console.genruntimeconfig.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\ref\local_console.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\local\local_console\obj\Debug\net11.0\local_co.95B3AC91.Up2Date
