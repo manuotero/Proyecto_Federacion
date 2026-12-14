@@ -31,17 +31,53 @@ public class Client
             using var writer = new StreamWriter(stream, Encoding.UTF8) {AutoFlush = true};
 
             await writer.WriteLineAsync(message);
-
+            
+            var responseType = 0;
+            
             string? response;
-            while ((response = await reader.ReadLineAsync()) != null)
+            while((response = await reader.ReadLineAsync()) != null 
+                    && responseType == 0)
             {
-                Console.WriteLine($"[LOCAL <- SERVER] {response}");
+                if (response.Equals("1111"))
+                {
+                    Console.WriteLine($"[LOCAL] Connected to {_ip}:{_port} succesfully");
+                    responseType = 1;
+                }else if (response.Equals("2222"))
+                {
+                    Console.WriteLine($"[LOCAL] New user connected to {_ip}:{_port}.");
+                    var nPass = ChangePassword();
+                    responseType = 2;
+                }
+                else
+                {
+                    Console.WriteLine($"[LOCAL] Unable to connect to {_ip}:{_port}: wrong parameters");
+                    responseType = 3;
+                }
             }
+ 
+            client.Close();
 
-        
         }catch(SocketException e)
         {
-            Console.WriteLine($"[LOCAL] Unable to connec to {_ip}:{_port}: {e.Message}");
+            Console.WriteLine($"[LOCAL] Unable to connect to {_ip}:{_port}: {e.Message}");
+        }
+    }
+
+    private async Task<string> ChangePassword()
+    {
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("PASSWORD CHANGE: ");
+            Console.Write("New password: ");
+            var passW1 = Console.ReadLine();
+            Console.Write("Confirm password: ");
+            var passW2 = Console.ReadLine();
+
+            if (passW1.Equals(passW2))
+            {
+                return passW1;
+            }
         }
     }
     

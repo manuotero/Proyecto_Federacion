@@ -18,19 +18,17 @@ public class Server
 
     public async Task StartServer()
     {
+        //await _database.InsertNewUser("Manuel");
         _serverListener.Start();
-
-        Console.WriteLine($"[SERVER] awaiting connections on port " + _port);
 
         while (true)
         {
             TcpClient client = await _serverListener.AcceptTcpClientAsync();
-
-            _ = Task.Run(() => AsyncClientHandler(client));
+            _ = Task.Run(() => ClientHandler(client));
         }
     }
 
-    private async Task AsyncClientHandler(
+    private async Task ClientHandler(
         TcpClient client)
     {
         string remoteIp = client.Client.RemoteEndPoint?.ToString() ?? "unknown";
@@ -47,29 +45,30 @@ public class Server
                 string? message;
                 while ((message = await reader.ReadLineAsync()) != null)
                 {
-                    string username = message.Trim('\\');
-                    string password = message.Trim('\\');
+                    var userName = message.Split('\\')[0];
+                    var password = message.Split('\\')[1];
 
-                    var validation = _database.ValidateConnectionParameters(username, password);
+                    var validation = await _database.ValidateConnectionParameters(userName, password);
 
-                    if (await validation == 1)
-                    {
-                        await writer.WriteLineAsync($"OK: Message received by server ({DateTime.Now:HH:mm:ss})");
-                    }
-                    else if (await validation == 0)
-                    {
-                        await writer.WriteLineAsync($"Attempted connection with unregistered parameters ({DateTime.Now:HH:mm:ss})");
-                    }
-                    else
-                    {
-                        //Lógica de nuevo usuario
-                        await writer.WriteLineAsync($"New user trying to log in. Set new PASSWORD");
+                    string responseCode = "0000";
 
-                        while((message = await reader.ReadLineAsync()) != null)
-                        {
-                            
-                        }
+                    switch (validation)
+                    {
+                        //Login normal
+                        case 1:
+                        responseCode = "1111";
+                        break;
+                        
+                        //Nuevo usuario
+                        case 2:
+                        responseCode = "2222";
+                        break;
+
+                        default:
+                        break;
                     }
+
+                    await writer.WriteLineAsync(responseCode);
                 }
             }
         }catch(Exception e)
