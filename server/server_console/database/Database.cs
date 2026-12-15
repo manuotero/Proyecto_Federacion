@@ -23,7 +23,7 @@ public class Database
     public async Task<int> ValidateConnectionParameters(string username,
                                                     string passwd)
     {
-        string query = @"SELECT username, password, new_user
+        string query = @"SELECT username, password, active, new_user
                         FROM users
                         WHERE username = @username;";
 
@@ -38,14 +38,15 @@ public class Database
                 if (!await reader.ReadAsync()) return 0;
 
                 var lPassword = reader.GetString("password");
+                var isActive = reader.GetBoolean("active");
                 var isNewUser = reader.GetBoolean("new_user");
 
                 //0 -> Datos incorrectos
                 //1 -> Datos correctos, conexión normal
                 //2 -> Nuevo Usuario
+                if (!isActive) return -1;
 
                 if (ValidateHashPasswd(passwd, lPassword)){ 
-                    
                     if (isNewUser) return 2;
                     return 1;
                 } else return 0;
@@ -64,9 +65,8 @@ public class Database
             await using (var command = new MySqlCommand(query, connection))
             {
                 var pass = RandomNumberGenerator.GetString(new ReadOnlySpan<char>(_validChars), 10);
-                (byte[], byte[]) saltPass = GenerateHashPassword(pass);
-                string password = $"{_iterations}:{Convert.ToBase64String(saltPass.Item1)}:{Convert.ToBase64String(saltPass.Item2)}";
-
+                string password =  GenerateHashPassword(pass);
+                Console.WriteLine(pass);
                 command.Parameters.Add("@username", MySqlDbType.VarChar, 20).Value = username;
                 command.Parameters.Add("@password", MySqlDbType.VarChar, 255).Value = password;
                     
@@ -75,10 +75,9 @@ public class Database
         }
     }
 
-    public async Task NewPassword(string username, string password)
+    public async Task DeleteUser(string username)
     {
-        string query = @"UPDATE users
-                        SET password = @nPassword
+        string query = @"DELETE FROM users
                         WHERE username = @username;";
 
         using (var connection = new MySqlConnection(_builder.ConnectionString))
@@ -86,25 +85,71 @@ public class Database
             await connection.OpenAsync();
             await using (var command = new MySqlCommand(query, connection))
             {
-                (byte[], byte[]) saltPass = GenerateHashPassword(password);
-                string hPassword = $"{_iterations}:{Convert.ToBase64String(saltPass.Item1)}:{Convert.ToBase64String(saltPass.Item2)}";
+                command.Parameters.Add("@username", MySqlDbType.VarChar, 20).Value = username;        
+                command.ExecuteNonQuery();
+            }            
+        }
+    }
+
+    public async Task<List<(string, DateTime)>> ListNewUsers()
+    {
+        string query = @"SELECT username, created 
+                        FROM users
+                        WHERE new_user = 1";
+
+        List<(string username, DateTime date)> nUserList = new List<(string username, DateTime date)>();
+
+        using (var connection = new MySqlConnection(_builder.ConnectionString))
+        {
+            await connection.OpenAsync();
+            await using (var command = new MySqlCommand(query, connection))
+            {
+                await using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
+                {
+                    var uUsername = reader.GetString("username");
+                    var created = reader.GetDateTime("created");
+
+                    nUserList.Add((uUsername, created));
+                }
+            }            
+        }
+
+        return nUserList;
+    }
+
+    public async Task NewPassword(string username, string password)
+    {
+        string query = @"UPDATE users
+                        SET password = @nPassword,
+                            new_user = 0
+                        WHERE username = @username;";
+
+        using (var connection = new MySqlConnection(_builder.ConnectionString))
+        {
+            await connection.OpenAsync();
+            await using (var command = new MySqlCommand(query, connection))
+            {
+                string hPassword = GenerateHashPassword(password);
 
                 command.Parameters.Add("@username", MySqlDbType.VarChar, 20).Value = username;
-                command.Parameters.Add("@password", MySqlDbType.VarChar, 255).Value = password;
+                command.Parameters.Add("@nPassword", MySqlDbType.VarChar, 255).Value = hPassword;
                     
                 command.ExecuteNonQuery();
             }            
         }
     }
 
-    private (byte[] salt, byte[] password) GenerateHashPassword(string password)
+    private string GenerateHashPassword(string password)
     {
         byte[] salt = RandomNumberGenerator.GetBytes(_saltSize);
-        return (salt, Rfc2898DeriveBytes.Pbkdf2(password,
+        byte[] pass = Rfc2898DeriveBytes.Pbkdf2(password,
                                             salt,
                                             _iterations,
                                             HashAlgorithmName.SHA256,
-                                            _kSize));
+                                            _kSize);
+
+        return $"{_iterations}:{Convert.ToBase64String(salt)}:{Convert.ToBase64String(pass)}";
     }
 
     private bool ValidateHashPasswd(string pass1, string pass2)
@@ -129,5 +174,5 @@ public class Database
     private const int _kSize = 32;
     private const int _iterations = 600_000;
     private char[] _validChars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%".ToCharArray();
-    private MySqlConnectionStringBuilder _builder;
+    private readonly MySqlConnectionStringBuilder _builder;
 }

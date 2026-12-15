@@ -18,8 +18,13 @@ public class Server
 
     public async Task StartServer()
     {
-        //await _database.InsertNewUser("Manuel");
+
+        await _database.InsertNewUser("Javier");
         _serverListener.Start();
+
+        //Tareas Automáticas
+
+        _ = Task.Run(() => NewUserControl());
 
         while (true)
         {
@@ -50,25 +55,28 @@ public class Server
 
                     var validation = await _database.ValidateConnectionParameters(userName, password);
 
-                    string responseCode = "0000";
-
                     switch (validation)
                     {
                         //Login normal
                         case 1:
-                        responseCode = "1111";
+                            await writer.WriteLineAsync("1111");
                         break;
                         
                         //Nuevo usuario
                         case 2:
-                        responseCode = "2222";
+                            await writer.WriteLineAsync("2222");
+
+                            var nPassword = await reader.ReadLineAsync();
+
+                            await _database.NewPassword(userName, nPassword);
+                            
+                            await writer.WriteLineAsync("1111");
                         break;
 
                         default:
+                            await writer.WriteLineAsync("0000");
                         break;
                     }
-
-                    await writer.WriteLineAsync(responseCode);
                 }
             }
         }catch(Exception e)
@@ -78,6 +86,28 @@ public class Server
         finally
         {
             Console.WriteLine($"[SERVER] Closed connection with {remoteIp}");
+        }
+    }
+
+    private async Task NewUserControl()
+    {
+        while (true)
+        {
+            var nUserList = await _database.ListNewUsers();
+            
+            if (nUserList.Any())
+            {
+                var actualDate = DateTime.Now;
+
+                foreach((string username, DateTime userDate) user in nUserList)
+                {
+                    TimeSpan dif = actualDate - user.userDate;
+                    if (dif.TotalHours > 24)
+                    {
+                        await _database.DeleteUser(user.username);
+                    }
+                }
+            }
         }
     }
 

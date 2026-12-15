@@ -13,12 +13,7 @@ public class Client
 
     public async Task LaunchClient()
     {
-        Console.Write("Username: ");
-        var username = Console.ReadLine();
-        Console.Write("Password: ");
-        var password = Console.ReadLine();
-
-        var message = username + "\\" + password;
+        var tries = 3;
 
         try
         {
@@ -30,31 +25,43 @@ public class Client
             using var reader = new StreamReader(stream, Encoding.UTF8);
             using var writer = new StreamWriter(stream, Encoding.UTF8) {AutoFlush = true};
 
-            await writer.WriteLineAsync(message);
-            
-            var responseType = 0;
-            
-            string? response;
-            while((response = await reader.ReadLineAsync()) != null 
-                    && responseType == 0)
+            while(tries > 0)
             {
-                if (response.Equals("1111"))
+                Console.Write("Username: ");
+                var username = Console.ReadLine();
+                Console.Write("Password: ");
+                var password = Console.ReadLine();
+
+                var message = username + "\\" + password;
+
+                await writer.WriteLineAsync(message);
+                
+                string? response;
+                while((response = await reader.ReadLineAsync()) != null)
                 {
-                    Console.WriteLine($"[LOCAL] Connected to {_ip}:{_port} succesfully");
-                    responseType = 1;
-                }else if (response.Equals("2222"))
-                {
-                    Console.WriteLine($"[LOCAL] New user connected to {_ip}:{_port}.");
-                    var nPass = ChangePassword();
-                    responseType = 2;
-                }
-                else
-                {
-                    Console.WriteLine($"[LOCAL] Unable to connect to {_ip}:{_port}: wrong parameters");
-                    responseType = 3;
+                    if (response.Equals("1111"))
+                    {
+                        Console.WriteLine($"[LOCAL] Connected to {_ip}:{_port} succesfully");
+                    }else if (response.Equals("2222"))
+                    {
+                        Console.WriteLine($"[LOCAL] New user connected to {_ip}:{_port}.");
+                        var nPass = ChangePassword();
+                        await writer.WriteLineAsync(nPass);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"[LOCAL] Unable to connect to {_ip}:{_port}: wrong parameters");
+                        tries--;
+                        break;
+                    }
                 }
             }
- 
+
+            if (tries == 0)
+            {
+                Console.WriteLine($"[LOCAL] Too many attempts to connect to {_ip}:{_port}.");
+            }
+
             client.Close();
 
         }catch(SocketException e)
@@ -63,7 +70,7 @@ public class Client
         }
     }
 
-    private async Task<string> ChangePassword()
+    private string ChangePassword()
     {
         while (true)
         {
@@ -81,6 +88,6 @@ public class Client
         }
     }
     
-    private int _port;
-    private string _ip;
+    private readonly int _port;
+    private readonly string _ip;
 }
