@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\core.csproj": {}
+    "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj": {}
   },
   "projects": {
-    "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\core.csproj": {
+    "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\core.csproj",
+        "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj",
         "projectName": "core",
-        "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\core.csproj",
+        "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj",
         "packagesPath": "C:\\Users\\manue\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\obj\\",
+        "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\manue\\AppData\\Roaming\\NuGet\\NuGet.Config"

@@ -11,4 +11,8 @@
     <PackageReference Include="MySqlConnector" Version="3.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\core_server\core_server.csproj" />
+  </ItemGroup>
+
 </Project>

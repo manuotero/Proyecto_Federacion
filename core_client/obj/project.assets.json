@@ -1,11 +1,30 @@
 {
   "version": 4,
   "targets": {
-    "net11.0": {}
+    "net11.0": {
+      "core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v11.0",
+        "compile": {
+          "bin/placeholder/core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/core.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "core/1.0.0": {
+      "type": "project",
+      "path": "../core/core.csproj",
+      "msbuildProject": "../core/core.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net11.0": []
+    "net11.0": [
+      "core >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\manue\\.nuget\\packages\\": {}
@@ -13,11 +32,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_client\\core_client.csproj",
+      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_client\\core_client.csproj",
       "projectName": "core_client",
-      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_client\\core_client.csproj",
+      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_client\\core_client.csproj",
       "packagesPath": "C:\\Users\\manue\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_client\\obj\\",
+      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_client\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\manue\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -32,7 +51,11 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj": {
+              "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

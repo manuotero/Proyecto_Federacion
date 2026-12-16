@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\local\\local_console\\local_console.csproj",
+      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\local\\local_console\\local_console.csproj",
       "projectName": "local_console",
-      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\local\\local_console\\local_console.csproj",
+      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\local\\local_console\\local_console.csproj",
       "packagesPath": "C:\\Users\\manue\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\local\\local_console\\obj\\",
+      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\local\\local_console\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\manue\\AppData\\Roaming\\NuGet\\NuGet.Config"

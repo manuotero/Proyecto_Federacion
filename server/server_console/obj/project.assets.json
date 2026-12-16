@@ -14,6 +14,30 @@
             "related": ".xml"
           }
         }
+      },
+      "core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v11.0",
+        "compile": {
+          "bin/placeholder/core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/core.dll": {}
+        }
+      },
+      "core_server/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v11.0",
+        "dependencies": {
+          "MySqlConnector": "3.0.0",
+          "core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/core_server.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/core_server.dll": {}
+        }
       }
     }
   },
@@ -46,11 +70,22 @@
         "mysqlconnector.3.0.0.nupkg.sha512",
         "mysqlconnector.nuspec"
       ]
+    },
+    "core/1.0.0": {
+      "type": "project",
+      "path": "../../core/core.csproj",
+      "msbuildProject": "../../core/core.csproj"
+    },
+    "core_server/1.0.0": {
+      "type": "project",
+      "path": "../../core_server/core_server.csproj",
+      "msbuildProject": "../../core_server/core_server.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net11.0": [
-      "MySqlConnector >= 3.0.0"
+      "MySqlConnector >= 3.0.0",
+      "core_server >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -59,11 +94,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\server\\server_console\\server_console.csproj",
+      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\server\\server_console\\server_console.csproj",
       "projectName": "server_console",
-      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\server\\server_console\\server_console.csproj",
+      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\server\\server_console\\server_console.csproj",
       "packagesPath": "C:\\Users\\manue\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\server\\server_console\\obj\\",
+      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\server\\server_console\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\manue\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -78,7 +113,11 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_server\\core_server.csproj": {
+              "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_server\\core_server.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
