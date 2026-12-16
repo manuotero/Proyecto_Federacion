@@ -39,10 +39,12 @@ public class Client
                 string? response;
                 while((response = await reader.ReadLineAsync()) != null)
                 {
-                    if (response.Equals("1111"))
+                    if (response.Equals("100"))
                     {
                         Console.WriteLine($"[LOCAL] Connected to {_ip}:{_port} succesfully");
-                    }else if (response.Equals("2222"))
+                        
+                    
+                    }else if (response.Equals("101"))
                     {
                         Console.WriteLine($"[LOCAL] New user connected to {_ip}:{_port}.");
                         var nPass = ChangePassword();

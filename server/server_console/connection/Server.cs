@@ -2,9 +2,7 @@
 
 using System.Net;
 using System.Net.Sockets;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using Microsoft.Extensions.Hosting;
 
 public class Server
 {
@@ -12,7 +10,6 @@ public class Server
                 string id, string password)
     {
         _serverListener = new TcpListener(IPAddress.Any, port);
-        _port = port;
         _database = new Database(server, database, id, password);
     }
 
@@ -59,22 +56,22 @@ public class Server
                     {
                         //Login normal
                         case 1:
-                            await writer.WriteLineAsync("1111");
+                            await writer.WriteLineAsync("100");
                         break;
                         
                         //Nuevo usuario
                         case 2:
-                            await writer.WriteLineAsync("2222");
+                            await writer.WriteLineAsync("101");
 
                             var nPassword = await reader.ReadLineAsync();
 
                             await _database.NewPassword(userName, nPassword);
                             
-                            await writer.WriteLineAsync("1111");
+                            await writer.WriteLineAsync("100");
                         break;
 
                         default:
-                            await writer.WriteLineAsync("0000");
+                            await writer.WriteLineAsync("000");
                         break;
                     }
                 }
@@ -113,5 +110,4 @@ public class Server
 
     private Database _database;
     private TcpListener _serverListener;
-    private int _port;
 }
