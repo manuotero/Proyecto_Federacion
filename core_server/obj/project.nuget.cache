@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "RJZ+IWLgw/c=",
+  "dgSpecHash": "WmmxFGQA8Zg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_server\\core_server.csproj",
+  "projectFilePath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_server\\core_server.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\manue\\.nuget\\packages\\mysqlconnector\\3.0.0\\mysqlconnector.3.0.0.nupkg.sha512"
   ],

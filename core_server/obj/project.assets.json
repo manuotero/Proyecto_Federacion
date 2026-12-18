@@ -75,11 +75,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_server\\core_server.csproj",
+      "projectUniqueName": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_server\\core_server.csproj",
       "projectName": "core_server",
-      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_server\\core_server.csproj",
+      "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_server\\core_server.csproj",
       "packagesPath": "C:\\Users\\manue\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core_server\\obj\\",
+      "outputPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core_server\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\manue\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -95,8 +95,8 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "projectReferences": {
-            "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj": {
-              "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\core\\core.csproj"
+            "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\core.csproj": {
+              "projectPath": "C:\\Users\\manue\\Desktop\\Eritia\\Proyecto_Federacion\\Proyecto_Federacion\\core\\core.csproj"
             }
           }
         }

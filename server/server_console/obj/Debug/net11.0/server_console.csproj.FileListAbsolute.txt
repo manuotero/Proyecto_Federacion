@@ -17,3 +17,7 @@ C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\ser
 C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\obj\Debug\net11.0\server_c.E2613A28.Up2Date
 C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\bin\Debug\net11.0\MySqlConnector.dll
 C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\obj\Debug\net11.0\server_console.csproj.AssemblyReference.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\bin\Debug\net11.0\core.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\bin\Debug\net11.0\core_server.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\bin\Debug\net11.0\core_server.pdb
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\server\server_console\bin\Debug\net11.0\core.pdb

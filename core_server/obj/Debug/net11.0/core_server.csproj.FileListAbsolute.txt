@@ -1,0 +1,16 @@
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\bin\Debug\net11.0\core_server.deps.json
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\bin\Debug\net11.0\core_server.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\bin\Debug\net11.0\core_server.pdb
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\bin\Debug\net11.0\core.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\bin\Debug\net11.0\core.pdb
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.csproj.AssemblyReference.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.AssemblyInfoInputs.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.AssemblyInfo.cs
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.csproj.CoreCompileInputs.cache
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.sourcelink.json
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_ser.32CE3626.Up2Date
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\refint\core_server.dll
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\core_server.pdb
+C:\Users\manue\Desktop\Eritia\Proyecto_Federacion\Proyecto_Federacion\core_server\obj\Debug\net11.0\ref\core_server.dll

@@ -7,14 +7,46 @@
   "targets": {
     ".NETCoreApp,Version=v11.0": {
       "local_console/1.0.0": {
+        "dependencies": {
+          "core_client": "1.0.0"
+        },
         "runtime": {
           "local_console.dll": {}
+        }
+      },
+      "core/1.0.0": {
+        "runtime": {
+          "core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "core_client/1.0.0": {
+        "dependencies": {
+          "core": "1.0.0"
+        },
+        "runtime": {
+          "core_client.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }
   },
   "libraries": {
     "local_console/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "core_client/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
